@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Battle Chess 3D — Wizard, Army & Navy</title>
+<meta name="description" content="Real chess in 3D where every capture is a fight. Choose Wizard, Army or Navy and play the computer or a friend.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Black+Ops+One&family=Saira+Stencil+One&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{min-height:100vh;background:#09080c;color:#f3ecdd;font-family:Inter,system-ui,sans-serif;overflow-x:hidden}
+  .bg{position:fixed;inset:0;z-index:-1;background:
+      radial-gradient(900px 500px at 15% 10%,rgba(150,110,255,.18),transparent 60%),
+      radial-gradient(800px 500px at 85% 20%,rgba(255,160,80,.14),transparent 60%),
+      radial-gradient(900px 600px at 50% 110%,rgba(40,160,220,.18),transparent 60%),#09080c}
+  .board{position:fixed;inset:0;z-index:-1;opacity:.05;background-image:conic-gradient(#fff 25%,transparent 0 50%,#fff 0 75%,transparent 0);background-size:120px 120px;mask-image:radial-gradient(circle at 50% 40%,#000,transparent 70%)}
+  header{text-align:center;padding:56px 20px 10px}
+  .kicker{display:inline-block;font-size:12px;letter-spacing:.24em;color:#b7ad9c;border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:6px 14px;margin-bottom:18px}
+  h1{margin:0;font:900 clamp(34px,6vw,64px) Cinzel,serif;letter-spacing:.1em;line-height:1.05}
+  h1 span{background:linear-gradient(180deg,#fff,#e6c77a);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{max-width:620px;margin:16px auto 0;color:#b5ac9c;font-size:16px;line-height:1.6}
+  main{width:min(1180px,100%);margin:0 auto;padding:34px 20px 20px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  @media (max-width:980px){.grid{grid-template-columns:1fr}}
+  a.card{position:relative;display:flex;flex-direction:column;text-decoration:none;color:inherit;border-radius:24px;padding:28px 26px 26px;min-height:420px;overflow:hidden;border:1px solid rgba(255,255,255,.1);transition:transform .25s, box-shadow .25s, border-color .25s}
+  a.card:hover{transform:translateY(-6px);box-shadow:0 30px 70px rgba(0,0,0,.55);border-color:rgba(255,255,255,.25)}
+  .wiz{background:radial-gradient(circle at 75% 12%,rgba(170,130,255,.4),transparent 55%),linear-gradient(165deg,#2c2242,#110d1a)}
+  .army{background:radial-gradient(circle at 78% 12%,rgba(255,170,90,.38),transparent 55%),linear-gradient(165deg,#4a4130,#15120c)}
+  .navy{background:radial-gradient(circle at 78% 12%,rgba(90,200,255,.38),transparent 55%),linear-gradient(165deg,#12405a,#06161f)}
+  .tag{align-self:flex-start;font-size:11px;letter-spacing:.18em;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);color:#d9d0c0;margin-bottom:22px}
+  .icon{font-size:58px;line-height:1;margin-bottom:16px;filter:drop-shadow(0 6px 18px rgba(0,0,0,.5))}
+  h2{margin:0 0 10px;font-size:28px;line-height:1.1}
+  .wiz h2{font-family:Cinzel,serif;font-weight:900;letter-spacing:.08em;color:#ecc874}
+  .army h2{font-family:'Black Ops One',Impact,sans-serif;font-weight:400;letter-spacing:.05em;color:#e6ca86}
+  .navy h2{font-family:'Saira Stencil One',Impact,sans-serif;font-weight:400;letter-spacing:.06em;color:#f2d27a}
+  .card p{margin:0 0 18px;color:#d3cabb;line-height:1.55;font-size:14.5px}
+  ul.units{list-style:none;margin:0 0 22px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;font-size:12.5px;color:#bdb4a5}
+  ul.units li b{color:#f3ecdd;font-weight:600}
+  .go{margin-top:auto;display:inline-flex;align-self:flex-start;align-items:center;gap:8px;padding:12px 20px;border-radius:12px;font-weight:700;font-size:14px;transition:gap .2s}
+  a.card:hover .go{gap:14px}
+  .wiz .go{background:linear-gradient(180deg,#ecca76,#b08a3a);color:#1a1208}
+  .army .go{background:linear-gradient(180deg,#dcc47e,#9c8448);color:#15130c}
+  .navy .go{background:linear-gradient(180deg,#f4d77f,#c19a3e);color:#10202a}
+  .how{width:min(1180px,100%);margin:10px auto 0;padding:10px 20px 50px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  @media (max-width:980px){.how{grid-template-columns:1fr 1fr}}
+  .how div{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:16px 18px;font-size:13.5px;color:#b9b0a1;line-height:1.5}
+  .how b{display:block;color:#f3ecdd;font-size:14px;margin-bottom:4px}
+  footer{text-align:center;color:#6f685e;font-size:12px;padding:0 20px 40px}
+</style>
+</head>
+<body>
+<div class="bg"></div><div class="board"></div>
+<header>
+  <div class="kicker">REAL CHESS · 3D · EVERY CAPTURE IS A FIGHT</div>
+  <h1><span>BATTLE CHESS 3D</span></h1>
+  <p class="lead">The full rules of chess, in three different worlds. Pick a war, then play the computer or a friend on the same device.</p>
+</header>
+<main>
+  <div class="grid">
+    <a class="card wiz" href="wizard.html">
+      <span class="tag">FANTASY</span>
+      <div class="icon">♛</div>
+      <h2>ARCANE CHESS</h2>
+      <p>Ivory and obsidian stone armies. Spells, sword duels, and pieces that shatter when captured.</p>
+      <ul class="units">
+        <li><b>King</b> · greatsword</li><li><b>Queen</b> · triple bolt</li>
+        <li><b>Rook</b> · golem charge</li><li><b>Bishop</b> · wizard staff</li>
+        <li><b>Knight</b> · leaping pounce</li><li><b>Pawn</b> · spear &amp; shield</li>
+      </ul>
+      <span class="go">Enter the duel <span>→</span></span>
+    </a>
+    <a class="card army" href="army.html">
+      <span class="tag">MODERN WAR</span>
+      <div class="icon">♜</div>
+      <h2>BATTLEFRONT CHESS</h2>
+      <p>Desert vs Shadow battalions on a sandbagged battlefield. Gunfire, grenades, rockets and cannon fire.</p>
+      <ul class="units">
+        <li><b>General</b> · saber</li><li><b>Rocketeer</b> · launcher</li>
+        <li><b>Tank</b> · main cannon</li><li><b>Grenadier</b> · grenades</li>
+        <li><b>Commando</b> · flip &amp; blade</li><li><b>Rifleman</b> · rifle</li>
+      </ul>
+      <span class="go">Deploy <span>→</span></span>
+    </a>
+    <a class="card navy" href="navy.html">
+      <span class="tag">NAVAL · NEW</span>
+      <div class="icon">⚓</div>
+      <h2>BROADSIDE CHESS</h2>
+      <p>Blue vs Red fleets on open ocean. Torpedoes, missiles, broadsides and air strikes. Every capture sinks a ship.</p>
+      <ul class="units">
+        <li><b>Flagship</b> · ramming</li><li><b>Carrier</b> · air strike</li>
+        <li><b>Battleship</b> · broadside</li><li><b>Destroyer</b> · missiles</li>
+        <li><b>Submarine</b> · torpedo</li><li><b>Patrol boat</b> · guns</li>
+      </ul>
+      <span class="go">Set sail <span>→</span></span>
+    </a>
+  </div>
+</main>
+<section class="how">
+  <div><b>Vs computer</b>Three difficulty levels, from beginner to tough.</div>
+  <div><b>Two players</b>Pass and play on one device. The camera turns to face each player.</div>
+  <div><b>Full chess rules</b>Castling, en passant, promotion, check, checkmate and draws.</div>
+  <div><b>Any screen</b>Drag to rotate, pinch or scroll to zoom. Works on phones too.</div>
+</section>
+<footer>Battle Chess 3D</footer>
+</body>
+</html>
